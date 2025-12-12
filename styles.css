@@ -1,0 +1,35 @@
+:root{--bg:#f7f7fb;--card:#fff;--text:#111;--muted:#666;--accent:#2f6ce0;--present:#0b6b1d;--absent:#a51b1b}
+body{font-family:Inter,system-ui,Arial;margin:18px;background:var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.controls{display:flex;gap:8px;align-items:center}
+button{padding:8px 10px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--text);border:1px solid #ddd}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:14px}
+.card{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(17,24,39,0.06)}
+.small{font-size:13px;color:var(--muted)}
+.students-list{list-style:none;padding:0;margin:12px 0;max-height:220px;overflow:auto}
+.student-row{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #f0f0f3}
+.att-button{padding:6px 10px;border-radius:6px;border:0;cursor:pointer}
+.att-present{background:#dff9e2;color:var(--present)}
+.att-absent{background:#ffe8e8;color:var(--absent)}
+.legend{display:flex;gap:10px;align-items:center;margin-top:8px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.present{background:var(--present)}.dot.absent{background:var(--absent)}
+.top-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.calendar.small-card{padding:8px;margin-bottom:8px}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{padding:8px;border-radius:6px;text-align:center;cursor:pointer;border:1px solid transparent}
+.cal-day.other{opacity:0.35}
+.cal-day.marked.present{background:rgba(11,107,29,0.12);border-color:rgba(11,107,29,0.2)}
+.cal-day.marked.absent{background:rgba(165,27,27,0.08);border-color:rgba(165,27,27,0.15)}
+.right .charts{margin-top:12px}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35)}
+.hidden{display:none}
+.auth-card{width:320px;padding:20px}
+.auth-card input{width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ddd}
+.auth-card .row{display:flex;gap:8px}
+.light{--bg:#f7f7fb;--card:#fff;--text:#111}
+.dark{--bg:#0f1724;--card:#0b1220;--text:#e6eef8;--muted:#9aa6bf;--accent:#60a5fa}
+footer{margin-top:12px;text-align:right}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}

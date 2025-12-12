@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attendance ERP — Music Class</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light">
+  <div id="authLayer" class="overlay hidden">
+    <div class="card auth-card">
+      <h2>Sign in</h2>
+      <input id="username" placeholder="Username" />
+      <input id="password" placeholder="Password" type="password" />
+      <div class="row">
+        <button id="signin">Sign in</button>
+        <button id="signup">Create account</button>
+      </div>
+      <small id="authMsg"></small>
+    </div>
+  </div>
+
+  <header>
+    <h1>Attendance ERP — Music Class</h1>
+    <div class="controls">
+      <label>Date <input id="date" type="date"></label>
+      <button id="toggleTheme">Dark</button>
+      <button id="exportCsv">Export CSV</button>
+      <button id="exportRange">Export Range</button>
+      <button id="downloadZip">Download ZIP</button>
+      <button id="signout" class="ghost">Sign out</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card left">
+      <div class="top-row">
+        <input id="newName" placeholder="Add student name" />
+        <button id="addBtn">Add</button>
+        <input type="file" id="importFile" accept=".csv" style="display:none">
+        <button id="importCsvBtn">Import CSV</button>
+      </div>
+
+      <div class="calendar card small-card" id="calendar">
+        <div class="cal-header">
+          <button id="prevMonth">&lt;</button>
+          <div id="calTitle"></div>
+          <button id="nextMonth">&gt;</button>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+      </div>
+
+      <ul id="students" class="students-list card"></ul>
+
+      <div class="legend small">
+        <span class="dot present"></span> Present
+        <span class="dot absent"></span> Absent
+      </div>
+    </section>
+
+    <aside class="card right">
+      <strong>Summary</strong>
+      <p id="summaryText" class="small"></p>
+      <table id="summaryTable">
+        <thead><tr><th>Student</th><th>Status</th></tr></thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+
+      <div class="charts">
+        <h3>Weekly</h3>
+        <canvas id="weeklyChart" height="150"></canvas>
+        <h3>Monthly</h3>
+        <canvas id="monthlyChart" height="150"></canvas>
+      </div>
+    </aside>
+  </main>
+
+  <template id="studentRow">
+    <li class="student-row">
+      <span class="name"></span>
+      <div class="attendance-buttons"></div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
